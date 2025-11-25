@@ -7,6 +7,7 @@ namespace {
 Board::Board()
 : Grid()
 , LastPlayer(Player::NONE)
+, MoveCount(0)
 {
     for(int x = 0; x < BOARD_WIDTH; x++) {
         for(int y = 0; y < BOARD_HEIGHT; y++) {
@@ -81,6 +82,7 @@ MoveResult Board::Move(Player player, int x, int y)
 {
     MoveResult moveResult = MoveResult::NONE;
     if(Grid[x][y] == CellState::EMPTY) {
+        MoveCount++;
         Grid[x][y] = static_cast<CellState>(player);
         moveResult = EvaluateGame();
     } else {
@@ -135,6 +137,11 @@ MoveResult Board::EvaluateGame()
         winner = static_cast<MoveResult>(GetCell(0, 2));
         printf("%c wins on diagonal\n", static_cast<char>(winner));
         cout << DrawBoard() << endl;
+    }
+
+    // check for draw
+    if(MoveCount >= MAX_MOVES_FOR_DRAW) {
+        winner = MoveResult::DRAW;
     }
 
     return winner;

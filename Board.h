@@ -9,6 +9,7 @@ public:
     static constexpr int BOARD_WIDTH = 3;
     static constexpr int BOARD_HEIGHT = 3;
     static constexpr int WINNING_COUNT = 3;
+    static constexpr int MAX_MOVES_FOR_DRAW = BOARD_WIDTH * BOARD_HEIGHT - 1;
 
     Board();
     CellState GetCell(int x, int y);
@@ -18,7 +19,8 @@ public:
     bool HasSamePlayer(vector<Coordinate> coordinates);
     MoveResult EvaluateGame();
     string DrawBoard();
-    
+
     CellState Grid[3][3];
     Player LastPlayer;
+    int MoveCount;
 };

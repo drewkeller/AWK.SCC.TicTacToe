@@ -131,3 +131,7 @@ TEST_F(BoardTest, WHEN_YMovesOutOfTurn_THEN_Error)
 {
     EXPECT_THAT(MoveResult::TURN_OUT_OF_ORDER, Board.Moves("X(0,0), O(0,1), O(0,0)"));
 }
+
+TEST_F(BoardTest, GIVEN_MaxMoves_THEN_GameIsDraw) {
+    EXPECT_THAT(MoveResult::DRAW, Board.Moves("(0,0), O(0,1), X(0,2), O(1,0), X(1,1), O(2,0), X(1,2), O(2,2), X(2,1)"));
+}
