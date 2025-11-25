@@ -17,7 +17,8 @@ public:
     MoveResult Move(Player player, int x, int y);
     bool HasSamePlayer(vector<Coordinate> coordinates);
     MoveResult EvaluateGame();
-
     string DrawBoard();
+    
     CellState Grid[3][3];
+    Player LastPlayer;
 };

@@ -6,6 +6,7 @@ namespace {
 
 Board::Board()
 : Grid()
+, LastPlayer(Player::NONE)
 {
     for(int x = 0; x < BOARD_WIDTH; x++) {
         for(int y = 0; y < BOARD_HEIGHT; y++) {
@@ -64,9 +65,14 @@ MoveResult Board::Move(string moveString)
     MoveResult moveResult = MoveResult::INVALID_MOVE_STRING;
     if(moveString.size() > 5) {
         char player = moveString[0];
-        int x = moveString[2] - '0';
-        int y = moveString[4] - '0';
-        moveResult = Move(static_cast<Player>(player), x, y);
+        if(player != LastPlayer) {
+            LastPlayer = static_cast<Player>(player);
+            int x = moveString[2] - '0';
+            int y = moveString[4] - '0';
+            moveResult = Move(static_cast<Player>(player), x, y);
+        } else {
+            moveResult = MoveResult::TURN_OUT_OF_ORDER;
+        }
     }
     return moveResult;
 }

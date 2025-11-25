@@ -12,6 +12,7 @@ typedef struct Coordinate {
 } Coordinate;
 
 typedef enum Player {
+    NONE = '-',
     X = 'X',
     O = 'O',
 } Player;
@@ -30,4 +31,5 @@ typedef enum class MoveResult {
     OCCUPIED_SQUARE = 1,
     INVALID_MOVE_STRING,
     INVALID_MOVES_STRING,
+    TURN_OUT_OF_ORDER,
 } MoveResult;

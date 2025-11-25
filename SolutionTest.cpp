@@ -121,3 +121,13 @@ TEST_F(BoardTest, GIVEN_OWinsReverseDiagonal_THEN_OIsWinner)
 {
     EXPECT_THAT(MoveResult::WINNER_O, Board.Moves("X(1,0), O(0,0), X(1,2), O(1,1), X(2,0), O(2,2)"));
 }
+
+TEST_F(BoardTest, WHEN_XMovesOutOfTurn_THEN_Error)
+{
+    EXPECT_THAT(MoveResult::TURN_OUT_OF_ORDER, Board.Moves("X(0,0), X(0,1)"));
+}
+
+TEST_F(BoardTest, WHEN_YMovesOutOfTurn_THEN_Error)
+{
+    EXPECT_THAT(MoveResult::TURN_OUT_OF_ORDER, Board.Moves("X(0,0), O(0,1), O(0,0)"));
+}
