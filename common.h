@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <iostream>
 
 using namespace std;
 
@@ -21,4 +22,6 @@ typedef enum class MoveResult {
     WINNER_O = Player::O,
     DRAW = 'Z',
     OCCUPIED_SQUARE = 1,
+    INVALID_MOVE_STRING,
+    INVALID_MOVES_STRING,
 } MoveResult;

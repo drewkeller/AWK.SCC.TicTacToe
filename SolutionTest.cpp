@@ -12,6 +12,36 @@ public:
     Solution solution;
 };
 
+template<typename T>
+void Quote(const T& value, ostream *os) {
+    constexpr char Q = '\'';
+    *os << Q << static_cast<char>(value) << Q;
+}
+
+template<typename T>
+void PrintNumberOrChar(const T& value, ostream *os) {
+    int intValue = static_cast<int>(value);
+    if(intValue < 30)
+        *os << intValue;
+    else
+        Quote(value, os);
+}
+
+void PrintTo(const Player player, ostream *os)
+{
+    PrintNumberOrChar(player, os);
+}
+
+void PrintTo(const CellState cellState, ostream *os)
+{
+    PrintNumberOrChar(cellState, os);
+}
+
+void PrintTo(const MoveResult moveResult, ostream *os)
+{
+    PrintNumberOrChar(moveResult, os);
+}
+
 class BoardTest : public Test {
 public:
     BoardTest() :
@@ -53,4 +83,21 @@ TEST_F(BoardTest, GIVEN_MoveIntoOccupiedCell_WHEN_GetCell_THEN_ReturnsInvalidMov
     EXPECT_THAT(MoveResult::NONE, Board.Move("X(0,1)"));
     EXPECT_THAT(MoveResult::OCCUPIED_SQUARE, Board.Move("O(0,1)"));
     
+}
+
+TEST_F(BoardTest, GIVEN_OneMovesWithMovesString_WHEN_GetCell_THEN_ReturnsCorrectCellState)
+{
+    EXPECT_THAT(MoveResult::NONE, Board.Moves("X(0,0)"));
+    EXPECT_THAT(CellState::X, Board.GetCell(0,0));
+}
+
+TEST_F(BoardTest, GIVEN_SeriesOfMoves_THEN_BoardContainsCorrectMoves)
+{
+    EXPECT_THAT(MoveResult::NONE, Board.Moves("X(0,0), O(1,0), X(0,1), O(1,1), X(2,2)"));
+    EXPECT_THAT(CellState::X, Board.GetCell(0,0));
+    EXPECT_THAT(CellState::O, Board.GetCell(1,0));
+    EXPECT_THAT(CellState::X, Board.GetCell(0,1));
+    EXPECT_THAT(CellState::O, Board.GetCell(1,1));
+    EXPECT_THAT(CellState::X, Board.GetCell(2,2));
+    EXPECT_THAT("XX-\nOO-\n--X\n", Board.DrawBoard());
 }
