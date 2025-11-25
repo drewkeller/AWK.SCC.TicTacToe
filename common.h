@@ -2,8 +2,14 @@
 
 #include <string>
 #include <iostream>
+#include <vector>
 
 using namespace std;
+
+typedef struct Coordinate {
+    int X;
+    int Y;
+} Coordinate;
 
 typedef enum Player {
     X = 'X',

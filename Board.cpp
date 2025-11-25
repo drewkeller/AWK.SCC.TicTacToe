@@ -37,7 +37,7 @@ MoveResult Board::Moves(string moveString)
     string oneMove = "[OX]\\([012],[012]\\)";
     string movePattern = "("+oneMove+")";
     regex moveRegex(movePattern);
-    cout << "movePattern: \"" << movePattern << "\"" << endl;
+    //cout << "movePattern: \"" << movePattern << "\"" << endl;
 
     // need to use iterator in order to find ALL matches (i.e. global option)
     sregex_iterator it(moveString.begin(), moveString.end(), moveRegex);
@@ -76,8 +76,60 @@ MoveResult Board::Move(Player player, int x, int y)
     MoveResult moveResult = MoveResult::NONE;
     if(Grid[x][y] == CellState::EMPTY) {
         Grid[x][y] = static_cast<CellState>(player);
+        moveResult = EvaluateGame();
     } else {
         moveResult = MoveResult::OCCUPIED_SQUARE;
     }
     return moveResult;
+}
+
+bool Board::HasSamePlayer(vector<Coordinate> coordinates)
+{
+    // get value of first cell
+    CellState firstCell = GetCell(coordinates[0].X, coordinates[0].Y);
+    // check if the rest of the cells match the first one
+    bool result = firstCell != CellState::EMPTY;
+    for(int i = 1; i < coordinates.size() && result == true; i++)
+    {
+        result = GetCell(coordinates[i].X, coordinates[i].Y) == firstCell;
+    }
+    return result;
+}
+
+MoveResult Board::EvaluateGame()
+{
+    int count = 0;
+    MoveResult winner = MoveResult::NONE;
+
+    // check for a winning column
+    for(int x = 0; x < BOARD_WIDTH && winner == MoveResult::NONE; ++x) {
+        if( HasSamePlayer({ {x,0}, {x,1}, {x,2} }) ) {
+            winner = static_cast<MoveResult>(GetCell(x, 0));
+            printf("%c wins on col %i\n", static_cast<char>(winner), x);
+            cout << DrawBoard() << endl;
+        }
+    }
+
+    // check for a winning row
+    for(int y = 0; y < BOARD_HEIGHT && winner == MoveResult::NONE; ++y) {
+        if( HasSamePlayer({ {0,y}, {1,y}, {2,y} }) ) {
+            winner = static_cast<MoveResult>(GetCell(0, y));
+            printf("%c wins on row %i\n", static_cast<char>(winner), y);
+            cout << DrawBoard() << endl;
+        }
+    }
+
+    // check for winning diagonal
+    if( HasSamePlayer({ {0,0}, {1,1}, {2,2} }) ) {
+        winner = static_cast<MoveResult>(GetCell(0, 0));
+        printf("%c wins on diagonal\n", static_cast<char>(winner));
+        cout << DrawBoard() << endl;
+    }
+    if( HasSamePlayer({ {2,0}, {1,1}, {0,2} }) ) {
+        winner = static_cast<MoveResult>(GetCell(0, 2));
+        printf("%c wins on diagonal\n", static_cast<char>(winner));
+        cout << DrawBoard() << endl;
+    }
+
+    return winner;
 }

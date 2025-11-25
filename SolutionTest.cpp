@@ -101,3 +101,23 @@ TEST_F(BoardTest, GIVEN_SeriesOfMoves_THEN_BoardContainsCorrectMoves)
     EXPECT_THAT(CellState::X, Board.GetCell(2,2));
     EXPECT_THAT("XX-\nOO-\n--X\n", Board.DrawBoard());
 }
+
+TEST_F(BoardTest, GIVEN_XWinsTopRow_THEN_XIsWinner)
+{
+    EXPECT_THAT(MoveResult::WINNER_X, Board.Moves("X(0,0), O(1,0), X(0,1), O(1,1), X(0,2)"));
+}
+
+TEST_F(BoardTest, GIVEN_OWinsSecondRow_THEN_OIsWinner)
+{
+    EXPECT_THAT(MoveResult::WINNER_O, Board.Moves("X(0,0), O(1,0), X(0,1), O(1,1), X(2,2), O(1,2)"));
+}
+
+TEST_F(BoardTest, GIVEN_XWinsDiagonal_THEN_XIsWinner)
+{
+    EXPECT_THAT(MoveResult::WINNER_X, Board.Moves("X(0,0), O(1,0), X(1,1), O(0,1), X(2,2)"));
+}
+
+TEST_F(BoardTest, GIVEN_OWinsReverseDiagonal_THEN_OIsWinner)
+{
+    EXPECT_THAT(MoveResult::WINNER_O, Board.Moves("X(1,0), O(0,0), X(1,2), O(1,1), X(2,0), O(2,2)"));
+}
