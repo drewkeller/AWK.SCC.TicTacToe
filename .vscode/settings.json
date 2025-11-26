@@ -1,5 +1,6 @@
 {
     "cmake.ignoreCMakeListsMissing": true,
-    "testMate.cpp.test.executables": "*{test,Test,TEST}*",
+    "cmake.ctest.testExplorerIntegrationEnabled": false,
+    "testMate.cpp.test.executables": "./build/*{test,Test,TEST}*",
     "C_Cpp.default.compilerPath": "C:/Strawberry/c/bin/g++.exe"
 }

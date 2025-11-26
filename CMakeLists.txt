@@ -31,6 +31,6 @@ set_target_properties(${TEST_PROJECT} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMA
 
 target_link_libraries(${TEST_PROJECT} PRIVATE gtest gtest_main gmock gmock_main ${PROJECT_LIB})
 
-include(CTest)
+#include(CTest)
 include(GoogleTest)
 gtest_discover_tests(${TEST_PROJECT})
