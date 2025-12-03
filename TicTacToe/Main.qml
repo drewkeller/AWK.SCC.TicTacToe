@@ -10,6 +10,10 @@ ApplicationWindow {
     visible: true
     title: qsTr("TicTacToe")
 
+    Game {
+        id: game
+    }
+
     component GridCell: Rectangle {
         id: cell
         anchors.margins: 10
@@ -22,20 +26,13 @@ ApplicationWindow {
         anchors.fill: parent
         columns: 3
 
-        Connections {
-            target: board
-            onSetCell: (player, cellIndex) => {
-                let cell = grid.cells[cellIndex]
-                cell.text = player
-            }
-        }
-
         Repeater {
             id: cells
             model: 9
 
             GridCell {
                 property bool canClick: text.text === ""
+                property string cellText: text.text
 
                 color: "gray"
                 border.color: hoverHandler.hovered && canClick ? "red" : "transparent"
@@ -60,7 +57,18 @@ ApplicationWindow {
                 TapHandler {
                     id: tapHandler
 
-                    onTapped: text.text = `${index}`
+                    onTapped: {
+                        game.handleCellClick(index)
+                    }
+                }
+
+                Connections {
+                    target: game
+                    function onSetCell(cellIndex: int): void {
+                        if(cellIndex === index) {
+                            text.text = "X"
+                        }
+                    }
                 }
 
             }
