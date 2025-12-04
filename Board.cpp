@@ -140,7 +140,7 @@ MoveResult Board::EvaluateGame()
     }
 
     // check for draw
-    if(MoveCount >= MAX_MOVES_FOR_DRAW) {
+    if(winner == MoveResult::NONE && MoveCount >= MAX_MOVES_FOR_DRAW) {
         winner = MoveResult::DRAW;
     }
 

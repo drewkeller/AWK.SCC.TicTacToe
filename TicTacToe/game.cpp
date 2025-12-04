@@ -1,6 +1,5 @@
 #include "game.h"
 #include "../common.h"
-#include <iostream>
 
 Game::Game(QObject *parent) : QObject(parent)
     , Board()
@@ -15,16 +14,22 @@ void Game::handleCellClick(const int cellIndex)
     int y = cellIndex % 3;
     MoveResult result = Board.Move(player, x,  y);
 
-    if(result == MoveResult::WINNER_O || result == MoveResult::WINNER_X)
-    {
-        //emit gameOver();
-    }
-    else if(result == MoveResult::NONE) {
+    bool hasWinner = result == MoveResult::WINNER_O || result == MoveResult::WINNER_X;
+    bool isDraw = result == MoveResult::DRAW;
+    bool validMove = hasWinner || isDraw || result == MoveResult::NONE;
+
+    if(validMove) {
         const char playerChar = static_cast<char>(player);
         string cellText;
         cellText += playerChar;
         emit setCell(cellText.c_str(), cellIndex);
         printf("Clicked: %c(%i,%i)\n", playerChar, x,  y); fflush(stdout);
+
+        if(hasWinner) {
+            emit gameOver(cellText.c_str());
+        } else if(isDraw) {
+            emit gameOver("Draw");
+        }
     }
     else {
         // invalid move

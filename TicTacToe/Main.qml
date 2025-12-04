@@ -5,6 +5,9 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: root
 
+    property string winner
+    property bool isGameOver
+
     width: 640
     height: 640
     visible: true
@@ -16,6 +19,14 @@ ApplicationWindow {
 
     Game {
         id: game
+    }
+    Connections {
+        target: game
+
+        function onGameOver(winner: string): void {
+            root.winner = winner
+            root.isGameOver = true
+        }
     }
 
     component GridCell: Rectangle {
@@ -35,7 +46,7 @@ ApplicationWindow {
             model: 9
 
             GridCell {
-                property bool canClick: text.text === ""
+                property bool canClick: text.text === "" && !root.isGameOver
                 property string cellText: text.text
 
                 color: "black"
@@ -50,9 +61,19 @@ ApplicationWindow {
                     font.pixelSize: 120
                     font.family: "Arial Black"
                     font.bold: true
-                    color: "white"
+                    color: "lightgray"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
+                    scale: this.text === "" ? 0 : 1.0
+                    Behavior on scale {
+                        NumberAnimation {
+                            target: text
+                            property: "scale"
+                            duration: 500
+                            easing.type: Easing.OutBounce
+                            easing.amplitude: 0.5
+                        }
+                    }
                 }
 
                 HoverHandler {
@@ -63,20 +84,52 @@ ApplicationWindow {
                     id: tapHandler
 
                     onTapped: {
-                        game.handleCellClick(index)
+                        if(canClick) {
+                            game.handleCellClick(index)
+                        }
                     }
                 }
 
                 Connections {
                     target: game
                     function onSetCell(cellText: string, cellIndex: int): void {
-                        if(cellIndex === index) {
+                        if(cellIndex === index && canClick) {
                             text.text = cellText
                         }
                     }
                 }
 
             }
+        }
+    }
+
+    Rectangle {
+        id: gameOverRect
+
+        anchors.centerIn: parent
+        height: 200
+        width: parent.width
+        scale: root.isGameOver ? 1.0 : 0
+        Behavior on scale {
+            NumberAnimation {
+                target: gameOverRect
+                property: "scale"
+                duration: 500
+                easing.type: Easing.OutBounce
+                easing.amplitude: 0.5
+            }
+        }
+
+        visible: root.winner != ""
+
+        Label {
+            anchors.centerIn: parent
+            font.pixelSize: 120
+            font.family: "Arial"
+            scale: gameOverRect.scale
+            text: (root.winner == "X" || root.winner == "O")
+                  ? `${root.winner} wins!`
+                  : root.winner
         }
     }
 }

@@ -6,3 +6,5 @@ lib/googletest/
 *.log
 **/lib/
 **/.cache/
+**/.qtcreator/
+CMakeLists.txt.user

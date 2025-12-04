@@ -12,7 +12,7 @@ class Game : public QObject
     QML_ELEMENT
 
 signals:
-    //void gameOver(const QString& winner);
+    void gameOver(const QString& winner);
     void setCell(const QString& player, const int cellIndex);
 
 public:
