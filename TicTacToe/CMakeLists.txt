@@ -10,14 +10,16 @@ find_package(Qt6 REQUIRED COMPONENTS Core)
 qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(appTicTacToe
-    main.cpp    
+    main.cpp
 )
 
 qt_add_qml_module(appTicTacToe
     URI TicTacToe
     QML_FILES
         Main.qml
-        SOURCES game.h game.cpp
+    SOURCES
+        game.h game.cpp
+        ../Board.h ../Board.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

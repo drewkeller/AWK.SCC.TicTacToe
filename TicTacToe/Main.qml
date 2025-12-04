@@ -10,6 +10,10 @@ ApplicationWindow {
     visible: true
     title: qsTr("TicTacToe")
 
+    background: Rectangle {
+        color: "gray"
+    }
+
     Game {
         id: game
     }
@@ -34,7 +38,7 @@ ApplicationWindow {
                 property bool canClick: text.text === ""
                 property string cellText: text.text
 
-                color: "gray"
+                color: "black"
                 border.color: hoverHandler.hovered && canClick ? "red" : "transparent"
                 border.width: 5
                 Layout.alignment: Qt.AlignCenter
@@ -46,6 +50,7 @@ ApplicationWindow {
                     font.pixelSize: 120
                     font.family: "Arial Black"
                     font.bold: true
+                    color: "white"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                 }
@@ -64,9 +69,9 @@ ApplicationWindow {
 
                 Connections {
                     target: game
-                    function onSetCell(cellIndex: int): void {
+                    function onSetCell(cellText: string, cellIndex: int): void {
                         if(cellIndex === index) {
-                            text.text = "X"
+                            text.text = cellText
                         }
                     }
                 }
