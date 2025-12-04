@@ -30,7 +30,6 @@ ApplicationWindow {
     }
 
     component GridCell: Rectangle {
-        id: cell
         anchors.margins: 10
         implicitWidth: 200
         implicitHeight: 200
@@ -46,8 +45,10 @@ ApplicationWindow {
             model: 9
 
             GridCell {
-                property bool canClick: text.text === "" && !root.isGameOver
-                property string cellText: text.text
+                id: cell
+
+                property bool canClick: cell.cellText === "" && !root.isGameOver
+                property string cellText: ""
 
                 color: "black"
                 border.color: hoverHandler.hovered && canClick ? "red" : "transparent"
@@ -57,14 +58,14 @@ ApplicationWindow {
                 Text {
                     id: text
                     anchors.fill: parent
-                    text: ""
+                    text: cell.cellText
                     font.pixelSize: 120
                     font.family: "Arial Black"
                     font.bold: true
                     color: "lightgray"
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    scale: this.text === "" ? 0 : 1.0
+                    scale: cell.cellText === "" ? 0 : 1.0
                     Behavior on scale {
                         NumberAnimation {
                             target: text
@@ -90,15 +91,16 @@ ApplicationWindow {
                     }
                 }
 
-                Connections {
-                    target: game
-                    function onSetCell(cellText: string, cellIndex: int): void {
-                        if(cellIndex === index && canClick) {
-                            text.text = cellText
-                        }
-                    }
-                }
+            }
+        }
+    }
 
+    Connections {
+        target: game
+        function onSetCell(cellText: string, cellIndex: int): void {
+            var cell = cells.itemAt(cellIndex);
+            if(cell) {
+                cell.cellText = cellText;
             }
         }
     }
