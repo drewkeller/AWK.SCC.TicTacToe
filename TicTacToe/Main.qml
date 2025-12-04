@@ -9,7 +9,7 @@ ApplicationWindow {
     property bool isGameOver
 
     width: 640
-    height: 640
+    height: 700
     visible: true
     title: qsTr("TicTacToe")
 
@@ -19,13 +19,14 @@ ApplicationWindow {
 
     Game {
         id: game
+        currentPlayer: "X";
     }
     Connections {
         target: game
 
         function onGameOver(winner: string): void {
             root.winner = winner
-            root.isGameOver = true
+            root.isGameOver = winner !== ""
         }
     }
 
@@ -37,7 +38,10 @@ ApplicationWindow {
 
     GridLayout {
         id: grid
-        anchors.fill: parent
+
+        anchors.top: parent.top
+        anchors.topMargin: 20
+        anchors.horizontalCenter: parent.horizontalCenter
         columns: 3
 
         Repeater {
@@ -132,6 +136,28 @@ ApplicationWindow {
             text: (root.winner == "X" || root.winner == "O")
                   ? `${root.winner} wins!`
                   : root.winner
+        }
+
+        TapHandler {
+            onTapped: game.handleResetGameClick()
+            gesturePolicy: TapHandler.ReleaseWithinBounds // prevent tap-through
+        }
+    }
+
+    Rectangle {
+        height: 50
+        width: parent.width
+        anchors.bottomMargin: 10
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: "gray"
+        Label {
+            anchors.fill: parent
+            text: `Turn: ${game.currentPlayer}`
+            font.pixelSize: 50
+            font.family: "Arial"
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
         }
     }
 }

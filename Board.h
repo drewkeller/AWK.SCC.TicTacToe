@@ -12,6 +12,7 @@ public:
     static constexpr int MAX_MOVES_FOR_DRAW = BOARD_WIDTH * BOARD_HEIGHT - 1;
 
     Board();
+    void InitializeGame();
     CellState GetCell(int x, int y);
     MoveResult Moves(string moveString);
     MoveResult Move(string);

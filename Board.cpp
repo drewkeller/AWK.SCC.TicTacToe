@@ -9,11 +9,19 @@ Board::Board()
 , LastPlayer(Player::NONE)
 , MoveCount(0)
 {
+    InitializeGame();
+}
+
+void Board::InitializeGame()
+{
     for(int x = 0; x < BOARD_WIDTH; x++) {
         for(int y = 0; y < BOARD_HEIGHT; y++) {
             Grid[x][y] = CellState::EMPTY;
         }
     }
+
+    LastPlayer = Player::NONE;
+    MoveCount = 0;
 }
 
 string Board::DrawBoard() 
