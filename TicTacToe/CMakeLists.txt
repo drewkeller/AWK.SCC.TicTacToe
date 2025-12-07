@@ -20,6 +20,8 @@ qt_add_qml_module(appTicTacToe
     SOURCES
         game.h game.cpp
         ../Board.h ../Board.cpp
+        ../Print.h ../Print.cpp
+        Logger.h Logger.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

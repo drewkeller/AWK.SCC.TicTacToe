@@ -10,6 +10,7 @@ add_executable(${PROJECT})
 set(SOURCES
     Solution.cpp
     Board.cpp
+    Print.cpp
     )
 
 target_sources(${PROJECT} PUBLIC main.cpp ${SOURCES})

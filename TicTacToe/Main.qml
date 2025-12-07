@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
+import Logger2 1.0
 
 ApplicationWindow {
     id: root
@@ -9,7 +10,7 @@ ApplicationWindow {
     property bool isGameOver
 
     width: 640
-    height: 700
+    height: 800
     visible: true
     title: qsTr("TicTacToe")
 
@@ -25,8 +26,8 @@ ApplicationWindow {
         target: game
 
         function onGameOver(winner: string): void {
-            root.winner = winner
-            root.isGameOver = winner !== ""
+            root.winner = winner;
+            root.isGameOver = winner !== "";
         }
     }
 
@@ -139,7 +140,10 @@ ApplicationWindow {
         }
 
         TapHandler {
-            onTapped: game.handleResetGameClick()
+            onTapped: {
+                logArea.clear();
+                game.handleResetGameClick();
+            }
             gesturePolicy: TapHandler.ReleaseWithinBounds // prevent tap-through
         }
     }
@@ -148,7 +152,7 @@ ApplicationWindow {
         height: 50
         width: parent.width
         anchors.bottomMargin: 10
-        anchors.bottom: parent.bottom
+        anchors.bottom: consoleRectangle.top
         anchors.horizontalCenter: parent.horizontalCenter
         color: "gray"
         Label {
@@ -158,6 +162,36 @@ ApplicationWindow {
             font.family: "Arial"
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
+        }
+    }
+
+    Rectangle {
+        id: consoleRectangle
+        height: 100
+        width: parent.width
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: "black"
+        ScrollView {
+            anchors.fill: parent
+            TextArea {
+                id: logArea
+                color: "lightgray"
+                font.family: "Consolas"
+                readOnly: true
+                textFormat: Text.PlainText
+                wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
+                onTextChanged: {
+                    logArea.cursorPosition = logArea.text.length
+                }
+            }
+        }
+    }
+    Connections{
+        target: LoggerItem
+
+        function onMessageLogged(message: string): void {
+            logArea.append(message);
         }
     }
 }

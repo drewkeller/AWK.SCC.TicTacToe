@@ -1,10 +1,18 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include "Logger.h"
+#include <cstdio>
+#include "../Print.h"
 
 int main(int argc, char *argv[])
 {
-    //qmlRegisterType<Board>("TicTacToe.Board", 1, 0, "Board");
+    // Redirect standard output
+    StartRedirect(Logger2::getInstance());
+
+    // Install the custom message handler
+    qInstallMessageHandler(customMessageHandler);
+    qmlRegisterSingletonType<Logger2>("Logger2", 1, 0, "LoggerItem", Logger2::qmlTypeProvider);
 
     QGuiApplication app(argc, argv);
 
@@ -18,5 +26,7 @@ int main(int argc, char *argv[])
 
     engine.loadFromModule("TicTacToe", "Main");
 
-    return app.exec();
+    int exitCode = app.exec();
+    StopRedirect();
+    return exitCode;
 }

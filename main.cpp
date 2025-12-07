@@ -1,3 +1,4 @@
+#include "common.h"
 #include "Solution.h"
 #include <iostream>
 
