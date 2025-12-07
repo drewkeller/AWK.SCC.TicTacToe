@@ -59,9 +59,9 @@ TEST_F(BoardTest, GIVEN_NoMoves_WHEN_DrawBoard_THEN_ExpectedOutput)
 
 TEST_F(BoardTest, GIVEN_NoMoves_WHEN_GetCell_THEN_ReturnsEmpty)
 {
-    for(int x = 0; x < Board::BOARD_WIDTH; x++) {
-        for(int y = 0; y < Board::BOARD_HEIGHT; y++) {
-            EXPECT_THAT(CellState::EMPTY, Board.GetCell(x, y));
+    for(int row = 0; row < Board::BOARD_HEIGHT; row++) {
+        for(int col = 0; col < Board::BOARD_WIDTH; col++) {
+            EXPECT_THAT(CellState::EMPTY, Board.GetCell(row, col));
         }
     }
 }

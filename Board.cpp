@@ -14,9 +14,9 @@ Board::Board()
 
 void Board::InitializeGame()
 {
-    for(int x = 0; x < BOARD_WIDTH; x++) {
-        for(int y = 0; y < BOARD_HEIGHT; y++) {
-            Grid[x][y] = CellState::EMPTY;
+    for(int row = 0; row < BOARD_WIDTH; row++) {
+        for(int col = 0; col < BOARD_HEIGHT; col++) {
+            Grid[row][col] = CellState::EMPTY;
         }
     }
 
@@ -27,17 +27,17 @@ void Board::InitializeGame()
 string Board::DrawBoard() 
 {
     string output = "";
-    for(int x = 0; x < BOARD_WIDTH; x++) {
-        for(int y = 0; y < BOARD_HEIGHT; y++) {
-            output += static_cast<char>(Grid[x][y]);
+    for(int row = 0; row < BOARD_HEIGHT; row++) {
+        for(int col = 0; col < BOARD_WIDTH; col++) {
+            output += static_cast<char>(Grid[row][col]);
         }
         output += '\n';
     }
     return output;
 }
 
-CellState Board::GetCell(int x, int y) {
-    return Grid[x][y];
+CellState Board::GetCell(int row, int col) {
+    return Grid[row][col];
 }
 
 MoveResult Board::Moves(string moveString)
@@ -76,9 +76,9 @@ MoveResult Board::Move(string moveString)
         char player = moveString[0];
         if(player != LastPlayer) {
             LastPlayer = static_cast<Player>(player);
-            int x = moveString[2] - '0';
-            int y = moveString[4] - '0';
-            moveResult = Move(static_cast<Player>(player), x, y);
+            int row = moveString[2] - '0';
+            int col = moveString[4] - '0';
+            moveResult = Move(static_cast<Player>(player), row, col);
         } else {
             moveResult = MoveResult::TURN_OUT_OF_ORDER;
         }
@@ -86,12 +86,13 @@ MoveResult Board::Move(string moveString)
     return moveResult;
 }
 
-MoveResult Board::Move(Player player, int x, int y)
+MoveResult Board::Move(Player player, int row, int col)
 {
     MoveResult moveResult = MoveResult::NONE;
-    if(Grid[x][y] == CellState::EMPTY) {
+    if(Grid[row][col] == CellState::EMPTY) {
         MoveCount++;
-        Grid[x][y] = static_cast<CellState>(player);
+        Grid[row][col] = static_cast<CellState>(player);
+        printf("%c(%i,%i)\n", player, row, col);
         moveResult = EvaluateGame();
     } else {
         moveResult = MoveResult::OCCUPIED_SQUARE;
@@ -117,20 +118,20 @@ MoveResult Board::EvaluateGame()
     int count = 0;
     MoveResult winner = MoveResult::NONE;
 
-    // check for a winning column
-    for(int x = 0; x < BOARD_WIDTH && winner == MoveResult::NONE; ++x) {
-        if( HasSamePlayer({ {x,0}, {x,1}, {x,2} }) ) {
-            winner = static_cast<MoveResult>(GetCell(x, 0));
-            printf("%c wins on col %i\n", static_cast<char>(winner), x);
+    // check for a winning row
+    for(int row = 0; row < BOARD_HEIGHT && winner == MoveResult::NONE; ++row) {
+        if( HasSamePlayer({ {row,0}, {row,1}, {row,2} }) ) {
+            winner = static_cast<MoveResult>(GetCell(row, 0));
+            printf("%c wins on row %i\n", static_cast<char>(winner), row);
             cout << DrawBoard() << endl;
         }
     }
 
-    // check for a winning row
-    for(int y = 0; y < BOARD_HEIGHT && winner == MoveResult::NONE; ++y) {
-        if( HasSamePlayer({ {0,y}, {1,y}, {2,y} }) ) {
-            winner = static_cast<MoveResult>(GetCell(0, y));
-            printf("%c wins on row %i\n", static_cast<char>(winner), y);
+    // check for a winning column
+    for(int col = 0; col < BOARD_WIDTH && winner == MoveResult::NONE; ++col) {
+        if( HasSamePlayer({ {0,col}, {1,col}, {2,col} }) ) {
+            winner = static_cast<MoveResult>(GetCell(0, col));
+            printf("%c wins on col %i\n", static_cast<char>(winner), col);
             cout << DrawBoard() << endl;
         }
     }

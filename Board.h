@@ -13,10 +13,10 @@ public:
 
     Board();
     void InitializeGame();
-    CellState GetCell(int x, int y);
+    CellState GetCell(int row, int col);
     MoveResult Moves(string moveString);
     MoveResult Move(string);
-    MoveResult Move(Player player, int x, int y);
+    MoveResult Move(Player player, int row, int col);
     bool HasSamePlayer(vector<Coordinate> coordinates);
     MoveResult EvaluateGame();
     string DrawBoard();
